@@ -1,0 +1,13 @@
+Aarush Art & Craft - Version 6 photo update
+
+Added four photo-style activity images for the homepage:
+- Painting and art
+- STEM building
+- Paper craft
+- Handmade decor
+
+Used these images in Shop by Age and Shop by Interest cards.
+Updated age thumbnails to small rounded photo tiles and interest cards to fill their image area.
+All existing products, cart, wishlist, WhatsApp ordering, and Skill Projects page are retained from Version 5.
+
+Preview locally by extracting the ZIP and opening index.html.

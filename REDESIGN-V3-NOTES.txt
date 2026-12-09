@@ -1,0 +1,12 @@
+AARUSH ART & CRAFT — VERSION 3 STOREFRONT UPDATE
+
+This version adds a discovery-led storefront inspired by common STEM/activity-kit shopping patterns, while retaining Aarush branding and existing products. It does not copy KiwiCo assets or exact page design.
+
+Changes:
+- Updated homepage hero messaging.
+- Added age discovery cards (ages 0–2, 3–5, 6–8, 9–12+). These are navigation placeholders; no new products are invented.
+- Added shop-by-interest cards for Art & Painting, DIY Crafts, STEM & Building, and Handmade & Decor.
+- Retained existing collections, product listings, cart, wishlist and WhatsApp ordering scripts.
+- Product photos use contained, fixed-ratio presentation styles from Version 2.
+
+Important: age cards currently lead to the existing shop page until age-specific inventory is added. Check the site locally before publishing. This is a front-end redesign only; it does not add login or Razorpay payment processing.

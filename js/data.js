@@ -8,6 +8,52 @@ const CATEGORIES = [
   { id: "activity kit", name: "Activity Kit", icon: "fa-gift" },
 ];
 
+
+// Main storefront collections. These group existing product categories without
+// creating listings for products that have not yet been launched.
+const COLLECTIONS = [
+  {
+    id: "kids-creativity",
+    name: "Kids Creativity",
+    tagline: "Painting, puzzles and playful DIY activities",
+    icon: "fa-palette",
+    image: "image/unicorn.png",
+    categories: ["painting-kits", "activity kit"]
+  },
+  {
+    id: "hobby-studio",
+    name: "Hobby Studio",
+    tagline: "Creative hobbies to learn and enjoy",
+    icon: "fa-scissors",
+    image: "image/lilyandstitch.png",
+    categories: ["handmade-jewelry"]
+  },
+  {
+    id: "home-decor",
+    name: "Home Décor",
+    tagline: "Hand-painted keepsakes and décor",
+    icon: "fa-house",
+    image: "image/flower-ganesha figurines.png",
+    categories: ["hand-painted", "divine", "scented-candles"]
+  },
+  {
+    id: "skill-builders",
+    name: "Skill Builders",
+    tagline: "Hands-on learning and creative projects",
+    icon: "fa-lightbulb",
+    image: "image/hydraulic lift.png",
+    categories: ["activity kit"]
+  },
+  {
+    id: "gift-collection",
+    name: "Gift Collection",
+    tagline: "Thoughtful handmade gifts for every occasion",
+    icon: "fa-gift",
+    image: "image/BEe Happy Fridge magnet.png",
+    categories: ["painting-kits", "hand-painted", "divine", "scented-candles", "handmade-jewelry", "activity kit"]
+  }
+];
+
 const SHOP_PRODUCTS = [
   {
     id: 1,

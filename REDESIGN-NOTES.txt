@@ -1,0 +1,14 @@
+AARUSH ART & CRAFT — WEBSITE REFRESH (VERSION 1)
+
+Changes:
+- Reworked homepage around Create • Explore • Learn.
+- Added five main collections: Kids Creativity, Hobby Studio, Home Décor, Skill Builders and Gift Collection.
+- Added collection navigation to the shop page.
+- Existing product categories, product records, images, cart, wishlist and WhatsApp/UPI flow are retained.
+- Updated homepage SEO metadata and corrected misleading metadata on the dynamic product page.
+
+Important:
+- Collection cards use currently available category/product records. Collections with no matching products show "Coming soon".
+- This update does not activate Razorpay or customer accounts. Those require backend/server-side integration and payment credentials.
+- Before publishing, test product detail, add-to-cart, cart quantity, wishlist, WhatsApp order and UPI instructions on desktop and mobile.
+- Check image filenames and links on GitHub Pages after upload.

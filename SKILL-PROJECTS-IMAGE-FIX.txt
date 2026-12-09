@@ -1,0 +1,6 @@
+Skill Projects page update
+- Changed the project list to a single responsive card grid.
+- Images are displayed in a fixed 220px frame using object-fit: contain to prevent stretching and preserve the full project photo.
+- Desktop: four columns; tablet: two columns; mobile: one column.
+- Kept the existing project images and YouTube destinations.
+Replace the existing cardboard-crafts.html in the website folder with this updated file. Keep the image folder alongside it.

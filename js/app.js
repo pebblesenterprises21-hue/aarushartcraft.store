@@ -139,22 +139,49 @@ function renderCategories(container) {
   `).join("");
 }
 
+
+/* ---------- RENDER: MAIN COLLECTIONS ---------- */
+function renderCollections(container) {
+  const el = $(container);
+  if (!el || typeof COLLECTIONS === "undefined") return;
+  el.innerHTML = COLLECTIONS.map(c => {
+    const count = SHOP_PRODUCTS.filter(p => c.categories.includes(p.category)).length;
+    return `
+      <a class="collection-card" href="products.html?collection=${encodeURIComponent(c.id)}">
+        <div class="collection-image">
+          <img src="${c.image}" alt="${c.name}" loading="lazy">
+          <span class="collection-icon"><i class="fa-solid ${c.icon}"></i></span>
+        </div>
+        <div class="collection-copy">
+          <h3>${c.name}</h3>
+          <p>${c.tagline}</p>
+          <span class="collection-link">${count ? "Explore collection" : "Coming soon"} <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>`;
+  }).join("");
+}
+
 /* ---------- RENDER: HOME FEATURED ---------- */
 function renderFeatured() {
   const el = $("#featured-grid");
   if (!el) return;
-  const items = SHOP_PRODUCTS.filter(p => p.featured).slice(0, 4);
+  const items = SHOP_PRODUCTS.filter(p => p.featured).slice(0, 8);
   el.innerHTML = items.map(productCardHTML).join("");
 }
 
 /* ---------- RENDER: PRODUCTS PAGE ---------- */
 let currentCat = "all";
 let currentQuery = "";
+let currentCollection = "";
 
 function renderProducts() {
   const el = $("#products-grid");
   if (!el) return;
   let items = SHOP_PRODUCTS.slice();
+  if (currentCollection) {
+    const collection = COLLECTIONS.find(c => c.id === currentCollection);
+    if (collection) items = items.filter(p => collection.categories.includes(p.category));
+  }
   if (currentCat !== "all") items = items.filter(p => p.category === currentCat);
   if (currentQuery) {
     const q = currentQuery.toLowerCase();
@@ -164,12 +191,16 @@ function renderProducts() {
       p.category.toLowerCase().includes(q)
     );
   }
-  $("#result-count").textContent = `${items.length} item${items.length !== 1 ? "s" : ""}`;
+  const collection = currentCollection && COLLECTIONS.find(c => c.id === currentCollection);
+  const countLabel = `${items.length} item${items.length !== 1 ? "s" : ""}`;
+  $("#result-count").textContent = collection ? `${collection.name} · ${countLabel}` : countLabel;
   if (items.length === 0) {
+    const collection = currentCollection && COLLECTIONS.find(c => c.id === currentCollection);
     el.innerHTML = `<div class="list-empty" style="grid-column:1/-1">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <h3>No matches found</h3>
-      <p>Try a different category or search term.</p>
+      <i class="fa-solid ${collection ? "fa-wand-magic-sparkles" : "fa-magnifying-glass"}"></i>
+      <h3>${collection ? "New creations are coming soon!" : "No matches found"}</h3>
+      <p>${collection ? `We are preparing the ${collection.name} collection. Please check back soon or message us for a custom request.` : "Try a different category or search term."}</p>
+      ${collection ? `<a class="btn btn-outline" href="contact.html">Ask us about this collection</a>` : ""}
     </div>`;
     return;
   }
@@ -181,6 +212,7 @@ function initProductsPage() {
 
   const cat = getQuery("cat");
   const q = getQuery("q");
+  currentCollection = getQuery("collection") || "";
 
   if (cat) currentCat = cat;
   if (q) {
@@ -557,11 +589,13 @@ document.addEventListener("DOMContentLoaded", () => {
   updateBadges();
 
   // Home
+  renderCollections("#collection-grid-home");
   renderCategories("#cat-grid-home");
   renderFeatured();
 
   // Products page
   if ($("#products-grid")) initProductsPage();
+  renderCollections("#collection-grid-products");
   renderCategories("#cat-grid-products");
 
   // Product detail
